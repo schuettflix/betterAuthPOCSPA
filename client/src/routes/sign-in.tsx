@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { signIn } from "@/lib/auth-client";
+import { signIn, useSession } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,33 +14,31 @@ import {
 
 export function SignIn() {
   const navigate = useNavigate();
+  const { data: session } = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Redirect if already logged in
+  useEffect(() => {
+    if (session) {
+      navigate("/dashboard");
+    }
+  }, [session, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setLoading(true);
 
-    const { error } = await signIn.email(
-      { email, password },
-      {
-        onSuccess: () => {
-          navigate("/dashboard");
-        },
-        onError: (ctx) => {
-          setError(ctx.error.message);
-        },
-      }
-    );
+    const result = await signIn.email({ email, password });
 
-    if (error) {
-      setError(error.message || "Sign in failed");
+    if (result.error) {
+      setError(result.error.message || "Sign in failed");
+      setLoading(false);
     }
-
-    setLoading(false);
+    // Navigation will happen via useEffect when session updates
   };
 
   return (

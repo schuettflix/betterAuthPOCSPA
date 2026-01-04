@@ -19,7 +19,7 @@ export function Navbar() {
     await signOut({
       fetchOptions: {
         onSuccess: () => {
-          navigate("/sign-in");
+          navigate("/");
         },
       },
     });
@@ -42,12 +42,7 @@ export function Navbar() {
             Better Auth POC
           </Link>
           <div className="flex items-center gap-4">
-            <Link
-              to="/"
-              className="text-sm text-muted-foreground hover:text-foreground"
-            >
-              Home
-            </Link>
+            
             {session && (
               <Link
                 to="/dashboard"
