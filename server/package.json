@@ -7,23 +7,24 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "migrate:users": "tsx scripts/migrate-users.ts",
+    "generate:hash": "tsx scripts/generate-hash.ts"
   },
   "dependencies": {
     "@hono/node-server": "^1.13.7",
     "@node-rs/argon2": "^2.0.2",
+    "@prisma/client": "^6.2.1",
     "better-auth": "^1.2.5",
     "dotenv": "^16.4.7",
-    "drizzle-orm": "^0.41.0",
-    "hono": "^4.6.16",
-    "pg": "^8.13.1"
+    "hono": "^4.6.16"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
-    "@types/pg": "^8.11.10",
-    "drizzle-kit": "^0.31.4",
+    "prisma": "^6.2.1",
     "tsx": "^4.19.2",
     "typescript": "~5.7.0"
   }
