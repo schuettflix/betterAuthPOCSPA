@@ -1,6 +1,4 @@
-import { useNavigate } from "react-router-dom";
-import { useSession, signOut } from "@/lib/auth-client";
-import { Button } from "@/components/ui/button";
+import { useSession } from "@/lib/auth-client";
 import {
   Card,
   CardContent,
@@ -10,21 +8,10 @@ import {
 } from "@/components/ui/card";
 
 export function Dashboard() {
-  const navigate = useNavigate();
   const { data: session } = useSession();
 
-  const handleSignOut = async () => {
-    await signOut({
-      fetchOptions: {
-        onSuccess: () => {
-          navigate("/sign-in");
-        },
-      },
-    });
-  };
-
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
+    <div className="mx-auto max-w-5xl p-4 py-8">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>Dashboard</CardTitle>
@@ -43,9 +30,6 @@ export function Dashboard() {
             <p className="text-sm text-muted-foreground">User ID</p>
             <p className="font-mono text-sm">{session?.user.id}</p>
           </div>
-          <Button onClick={handleSignOut} variant="outline" className="w-full">
-            Sign Out
-          </Button>
         </CardContent>
       </Card>
     </div>
