@@ -22,7 +22,6 @@ export const auth = betterAuth({
   // Email and password authentication
   emailAndPassword: {
     enabled: true,
-    // Custom password hashing using Argon2i (matching Symfony)
     password: {
       hash: async (password: string): Promise<string> => {
         // Hash new passwords with Argon2i
@@ -36,17 +35,6 @@ export const auth = betterAuth({
           return false;
         }
       },
-    },
-    // Password reset configuration
-    sendResetPassword: async ({ user, url, token }, request) => {
-      // For POC: Log to console. In production, send email.
-      console.log("=".repeat(50));
-      console.log("PASSWORD RESET REQUEST");
-      console.log("=".repeat(50));
-      console.log(`User: ${user.email}`);
-      console.log(`Reset URL: ${url}`);
-      console.log(`Token: ${token}`);
-      console.log("=".repeat(50));
     },
   },
 
