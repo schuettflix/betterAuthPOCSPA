@@ -13,6 +13,7 @@ model User {
   email         String    @unique
   emailVerified Boolean   @default(false)
   image         String?
+  sflxId        String?   @map("sflx_id") // Custom field for legacy system ID
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   sessions      Session[]

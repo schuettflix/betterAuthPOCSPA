@@ -20,6 +20,7 @@ interface LegacyUser {
   passwordHash: string; // Argon2i hash from Symfony
   emailVerified?: boolean;
   createdAt?: string;
+  sflxId: string; // Legacy system user ID
 }
 
 /**
@@ -36,6 +37,15 @@ const users: LegacyUser[] = [
       "$argon2i$v=19$m=65536,t=4,p=1$zvsNvijcesIeUAE8cqkcKw$zx7If2kzZ0ENazG3Tz5YpeLN3HlPZO4f4r53k+dFKZY",
     emailVerified: true,
     createdAt: "2024-01-15T10:30:00Z",
+    sflxId: "12345", // Legacy system ID
+  },
+  {
+    email: "demo@example.com",
+    name: "Demo User",
+    passwordHash:
+      "$argon2i$v=19$m=65536,t=4,p=1$zvsNvijcesIeUAE8cqkcKw$zx7If2kzZ0ENazG3Tz5YpeLN3HlPZO4f4r53k+dFKZY",
+    emailVerified: true,
+    sflxId: "67890", // Legacy system ID
   },
 ];
 
@@ -74,6 +84,7 @@ async function migrateUsers() {
             email: legacyUser.email,
             name: legacyUser.name,
             emailVerified: legacyUser.emailVerified ?? true,
+            sflxId: legacyUser.sflxId,
             createdAt: legacyUser.createdAt
               ? new Date(legacyUser.createdAt)
               : new Date(),
