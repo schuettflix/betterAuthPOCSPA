@@ -44,12 +44,20 @@ export function Navbar() {
           <div className="flex items-center gap-4">
             
             {session && (
-              <Link
-                to="/dashboard"
-                className="text-sm text-muted-foreground hover:text-foreground"
-              >
-                Dashboard
-              </Link>
+              <>
+                <Link
+                  to="/dashboard"
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Dashboard
+                </Link>
+                <Link
+                  to="/backend-test"
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Backend Test
+                </Link>
+              </>
             )}
           </div>
         </div>
