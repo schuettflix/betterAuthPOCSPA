@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+import { jwt } from "better-auth/plugins";
 import { prisma } from "../db";
 import { hash, verify } from "@node-rs/argon2";
 
@@ -54,6 +55,32 @@ export const auth = betterAuth({
 
   // Trusted origins for CORS
   trustedOrigins: ["http://localhost:5173"],
+
+  // Custom user fields
+  user: {
+    additionalFields: {
+      sflxId: {
+        type: "string",
+        required: false,
+        fieldName: "sflxId",
+      },
+    },
+  },
+
+  // Plugins
+  plugins: [
+    jwt({
+      jwt: {
+        expiresIn: "15m", // 15 minutes
+        definePayload: async ({ user }) => ({
+          sub: user.id,
+          email: user.email,
+          name: user.name,
+          sflx_id: (user as { sflxId?: string }).sflxId || user.id,
+        }),
+      },
+    }),
+  ],
 });
 
 export type Auth = typeof auth;
