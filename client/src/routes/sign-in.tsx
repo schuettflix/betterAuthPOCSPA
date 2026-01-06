@@ -32,13 +32,20 @@ export function SignIn() {
     setError("");
     setLoading(true);
 
-    const result = await signIn.email({ email, password });
+    try {
+      const result = await signIn.email({ email, password });
 
-    if (result.error) {
-      setError(result.error.message || "Sign in failed");
+      if (result.error) {
+        setError(result.error.message || "Sign in failed");
+      } else {
+        // Success - navigate to dashboard
+        navigate("/dashboard");
+      }
+    } catch (err) {
+      setError("An unexpected error occurred");
+    } finally {
       setLoading(false);
     }
-    // Navigation will happen via useEffect when session updates
   };
 
   return (

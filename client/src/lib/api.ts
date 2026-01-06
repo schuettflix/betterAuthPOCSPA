@@ -20,7 +20,7 @@ async function fetchWithAuth(
   const headers = new Headers(options.headers);
   headers.set("Authorization", `Bearer ${data.token}`);
   headers.set("Content-Type", "application/json");
-
+  headers.set("SFLX-Auth-Method", "betterauth");
   return fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
     headers,
@@ -65,6 +65,6 @@ export const api = {
    * This would hit your Symfony/backend service
    */
   async fetchBackendData(): Promise<{ message: string; user?: unknown }> {
-    return this.get("/api/user/me");
+    return this.get("/me");
   },
 };
