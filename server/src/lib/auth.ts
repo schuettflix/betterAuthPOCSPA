@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { jwt } from "better-auth/plugins";
-import { prisma } from "../db";
+import { prisma } from "../db/index.js";
 import { hash, verify } from "@node-rs/argon2";
 
 /**
@@ -49,12 +49,22 @@ export const auth = betterAuth({
     },
   },
 
+  // Advanced settings for cross-origin cookies (needed for POC testing)
+  advanced: {
+    defaultCookieAttributes: {
+      sameSite: "none",
+      secure: true,
+    },
+  },
+
   // Security settings
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.BETTER_AUTH_URL,
 
-  // Trusted origins for CORS
-  trustedOrigins: ["http://localhost:5173"],
+  // Trusted origins for CORS (comma-separated in env)
+  trustedOrigins: process.env.TRUSTED_ORIGINS?.split(",") || [
+    "http://localhost:5173",
+  ],
 
   // Custom user fields
   user: {
@@ -71,6 +81,8 @@ export const auth = betterAuth({
   plugins: [
     jwt({
       jwt: {
+        issuer: process.env.BETTER_AUTH_URL,
+        audience: process.env.BETTER_AUTH_URL,
         expiresIn: "15m", // 15 minutes
         definePayload: async ({ user }) => ({
           sub: user.id,
