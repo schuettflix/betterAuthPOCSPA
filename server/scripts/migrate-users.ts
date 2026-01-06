@@ -27,26 +27,18 @@ interface LegacyUser {
  * Users to migrate.
  * TODO: Replace this with a database query to your legacy system.
  *
- * Example Argon2i hash below is for password "password123"
+ * Example Argon2i hash below is for password "Test1234"
  */
 const users: LegacyUser[] = [
   {
-    email: "migrated.user@example.com",
-    name: "Migrated User",
+    email: "platform-admin@schuettflix.de",
+    name: "Platform Admin",
     passwordHash:
-      "$argon2i$v=19$m=65536,t=4,p=1$zvsNvijcesIeUAE8cqkcKw$zx7If2kzZ0ENazG3Tz5YpeLN3HlPZO4f4r53k+dFKZY",
+      "$argon2i$v=19$m=65536,t=4,p=1$dmZvL05WZHJudHhILmZJdg$3FtAQq5X6EZoaw1Y/OMJqpLfYd9v5kRH8O+i8eCiMnQ",
     emailVerified: true,
     createdAt: "2024-01-15T10:30:00Z",
-    sflxId: "12345", // Legacy system ID
-  },
-  {
-    email: "demo@example.com",
-    name: "Demo User",
-    passwordHash:
-      "$argon2i$v=19$m=65536,t=4,p=1$zvsNvijcesIeUAE8cqkcKw$zx7If2kzZ0ENazG3Tz5YpeLN3HlPZO4f4r53k+dFKZY",
-    emailVerified: true,
-    sflxId: "67890", // Legacy system ID
-  },
+    sflxId: "1", // Legacy system ID
+  }
 ];
 
 async function migrateUsers() {
