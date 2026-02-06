@@ -1,11 +1,11 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { SignIn } from "@/routes/sign-in";
-import { Dashboard } from "@/routes/dashboard";
-import { BackendTest } from "@/routes/backend-test";
-import { Home } from "@/routes/home";
-import { JobsDashboard } from "@/routes/jobs-dashboard";
-import { ProtectedRoute } from "@/components/protected-route";
-import { Navbar } from "@/components/navbar";
+import { Navbar } from '@/components/navbar'
+import { ProtectedRoute } from '@/components/protected-route'
+import { BackendTest } from '@/routes/backend-test'
+import { Dashboard } from '@/routes/dashboard'
+import { Home } from '@/routes/home'
+import { JobsDashboard } from '@/routes/jobs-dashboard'
+import { SignIn } from '@/routes/sign-in'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 function App() {
   return (
@@ -44,7 +44,7 @@ function App() {
         </main>
       </div>
     </BrowserRouter>
-  );
+  )
 }
 
-export default App;
+export default App

@@ -1,6 +1,5 @@
-import { Link, useNavigate } from "react-router-dom";
-import { useSession, signOut } from "@/lib/auth-client";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,31 +7,32 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
+} from '@/components/ui/dropdown-menu'
+import { signOut, useSession } from '@/lib/auth-client'
+import { Link, useNavigate } from 'react-router-dom'
 
 export function Navbar() {
-  const navigate = useNavigate();
-  const { data: session } = useSession();
+  const navigate = useNavigate()
+  const { data: session } = useSession()
 
   const handleSignOut = async () => {
     await signOut({
       fetchOptions: {
         onSuccess: () => {
-          navigate("/");
+          navigate('/')
         },
       },
-    });
-  };
+    })
+  }
 
   const getInitials = (name: string) => {
     return name
-      .split(" ")
+      .split(' ')
       .map((n) => n[0])
-      .join("")
+      .join('')
       .toUpperCase()
-      .slice(0, 2);
-  };
+      .slice(0, 2)
+  }
 
   return (
     <nav className="border-b bg-background">
@@ -42,25 +42,15 @@ export function Navbar() {
             Better Auth POC
           </Link>
           <div className="flex items-center gap-4">
-            
             {session && (
               <>
-                <Link
-                  to="/dashboard"
-                  className="text-sm text-muted-foreground hover:text-foreground"
-                >
+                <Link to="/dashboard" className="text-sm text-muted-foreground hover:text-foreground">
                   Dashboard
                 </Link>
-                <Link
-                  to="/backend-test"
-                  className="text-sm text-muted-foreground hover:text-foreground"
-                >
+                <Link to="/backend-test" className="text-sm text-muted-foreground hover:text-foreground">
                   Backend Test
                 </Link>
-                <Link
-                  to="/jobs"
-                  className="text-sm text-muted-foreground hover:text-foreground"
-                >
+                <Link to="/jobs" className="text-sm text-muted-foreground hover:text-foreground">
                   Jobs
                 </Link>
               </>
@@ -72,14 +62,9 @@ export function Navbar() {
           {session ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="relative h-8 w-8 rounded-full"
-                >
+                <Button variant="ghost" className="relative h-8 w-8 rounded-full">
                   <Avatar className="h-8 w-8">
-                    <AvatarFallback>
-                      {getInitials(session.user.name)}
-                    </AvatarFallback>
+                    <AvatarFallback>{getInitials(session.user.name)}</AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
@@ -87,15 +72,11 @@ export function Navbar() {
                 <DropdownMenuLabel>
                   <div className="flex flex-col space-y-1">
                     <p className="text-sm font-medium">{session.user.name}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {session.user.email}
-                    </p>
+                    <p className="text-xs text-muted-foreground">{session.user.email}</p>
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={handleSignOut}>
-                  Sign out
-                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleSignOut}>Sign out</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
@@ -106,5 +87,5 @@ export function Navbar() {
         </div>
       </div>
     </nav>
-  );
+  )
 }

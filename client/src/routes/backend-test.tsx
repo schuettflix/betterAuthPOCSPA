@@ -1,44 +1,36 @@
-import { useState } from "react";
-import { useSession } from "@/lib/auth-client";
-import { api } from "@/lib/api";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { api } from '@/lib/api'
+import { useSession } from '@/lib/auth-client'
+import { useState } from 'react'
 
 export function BackendTest() {
-  const { data: session } = useSession();
-  const [result, setResult] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { data: session } = useSession()
+  const [result, setResult] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const handleFetchBackendData = async () => {
-    setLoading(true);
-    setError(null);
-    setResult(null);
+    setLoading(true)
+    setError(null)
+    setResult(null)
 
     try {
-      const data = await api.fetchBackendData();
-      setResult(JSON.stringify(data, null, 2));
+      const data = await api.fetchBackendData()
+      setResult(JSON.stringify(data, null, 2))
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unknown error occurred");
+      setError(err instanceof Error ? err.message : 'Unknown error occurred')
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return (
     <div className="mx-auto max-w-5xl p-4 py-8 space-y-6">
       <Card className="w-full max-w-2xl">
         <CardHeader>
           <CardTitle>Backend API Test</CardTitle>
-          <CardDescription>
-            Test JWT authentication with your backend service
-          </CardDescription>
+          <CardDescription>Test JWT authentication with your backend service</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
@@ -47,7 +39,7 @@ export function BackendTest() {
           </div>
 
           <Button onClick={handleFetchBackendData} disabled={loading}>
-            {loading ? "Loading..." : "Fetch Backend Data"}
+            {loading ? 'Loading...' : 'Fetch Backend Data'}
           </Button>
 
           {error && (
@@ -60,9 +52,7 @@ export function BackendTest() {
           {result && (
             <div className="mt-4 p-4 bg-muted rounded-md">
               <p className="text-sm font-medium mb-2">Response</p>
-              <pre className="text-sm overflow-auto whitespace-pre-wrap">
-                {result}
-              </pre>
+              <pre className="text-sm overflow-auto whitespace-pre-wrap">{result}</pre>
             </div>
           )}
         </CardContent>
@@ -79,10 +69,10 @@ export function BackendTest() {
           <p>3. The JWT is sent in the `Authorization: Bearer` header</p>
           <p>4. Your backend verifies the JWT using Better Auth's JWKS endpoint</p>
           <p className="text-xs mt-4">
-            JWKS URL: <code>{import.meta.env.VITE_API_URL || "http://localhost:3000"}/.well-known/jwks.json</code>
+            JWKS URL: <code>{import.meta.env.VITE_API_URL || 'http://localhost:3000'}/.well-known/jwks.json</code>
           </p>
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

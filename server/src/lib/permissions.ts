@@ -1,8 +1,5 @@
-import { createAccessControl } from "better-auth/plugins/access";
-import {
-  defaultStatements,
-  adminAc,
-} from "better-auth/plugins/organization/access";
+import { createAccessControl } from 'better-auth/plugins/access'
+import { adminAc, defaultStatements } from 'better-auth/plugins/organization/access'
 
 /**
  * Custom permissions for the truck dispatch system
@@ -17,10 +14,10 @@ import {
  */
 const statement = {
   ...defaultStatements,
-  job: ["view", "assign", "self-assign"],
-} as const;
+  job: ['view', 'assign', 'self-assign'],
+} as const
 
-export const ac = createAccessControl(statement);
+export const ac = createAccessControl(statement)
 
 /**
  * Roles:
@@ -34,15 +31,15 @@ export const ac = createAccessControl(statement);
 // Owner has full control
 export const owner = ac.newRole({
   ...adminAc.statements,
-  job: ["view", "assign", "self-assign"],
-});
+  job: ['view', 'assign', 'self-assign'],
+})
 
 // Dispatcher can view and assign jobs to anyone
 export const dispatcher = ac.newRole({
-  job: ["view", "assign"],
-});
+  job: ['view', 'assign'],
+})
 
 // Driver can only view and self-assign
 export const driver = ac.newRole({
-  job: ["view", "self-assign"],
-});
+  job: ['view', 'self-assign'],
+})

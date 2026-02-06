@@ -1,16 +1,14 @@
-import { Link } from "react-router-dom";
-import { useSession } from "@/lib/auth-client";
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button'
+import { useSession } from '@/lib/auth-client'
+import { Link } from 'react-router-dom'
 
 export function Home() {
-  const { data: session } = useSession();
+  const { data: session } = useSession()
 
   return (
     <div className="flex flex-col items-center justify-center py-20">
       <h1 className="text-4xl font-bold">Better Auth POC</h1>
-      <p className="mt-4 text-lg text-muted-foreground">
-        Authentication with Argon2i password hash migration support
-      </p>
+      <p className="mt-4 text-lg text-muted-foreground">Authentication with Argon2i password hash migration support</p>
       <div className="mt-8">
         {session ? (
           <Button asChild>
@@ -23,5 +21,5 @@ export function Home() {
         )}
       </div>
     </div>
-  );
+  )
 }

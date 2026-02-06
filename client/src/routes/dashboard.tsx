@@ -1,14 +1,8 @@
-import { useSession } from "@/lib/auth-client";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { useSession } from '@/lib/auth-client'
 
 export function Dashboard() {
-  const { data: session } = useSession();
+  const { data: session } = useSession()
 
   return (
     <div className="mx-auto max-w-5xl p-4 py-8">
@@ -33,5 +27,5 @@ export function Dashboard() {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

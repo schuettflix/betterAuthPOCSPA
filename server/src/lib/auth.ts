@@ -1,9 +1,10 @@
-import { betterAuth } from "better-auth";
-import { prismaAdapter } from "better-auth/adapters/prisma";
-import { jwt, organization } from "better-auth/plugins";
-import { prisma } from "../db/index.js";
-import { hash, verify } from "@node-rs/argon2";
-import { ac, owner, dispatcher, driver } from "./permissions.js";
+import { hash, verify } from '@node-rs/argon2'
+import { betterAuth } from 'better-auth'
+import { prismaAdapter } from 'better-auth/adapters/prisma'
+import { jwt, openAPI, organization, username } from 'better-auth/plugins'
+
+import { prisma } from '../db/index.js'
+import { ac, dispatcher, driver, owner } from './permissions.js'
 
 /**
  * Argon2i configuration matching Symfony's default settings
@@ -14,11 +15,11 @@ const argon2iConfig = {
   memoryCost: 65536, // 64 MiB (Symfony default)
   timeCost: 4, // 4 iterations (Symfony default)
   parallelism: 1, // 1 thread
-};
+}
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
-    provider: "postgresql",
+    provider: 'postgresql',
   }),
 
   // Email and password authentication
@@ -27,14 +28,14 @@ export const auth = betterAuth({
     password: {
       hash: async (password: string): Promise<string> => {
         // Hash new passwords with Argon2i
-        return await hash(password, argon2iConfig);
+        return await hash(password, argon2iConfig)
       },
       verify: async (data: { hash: string; password: string }): Promise<boolean> => {
         try {
           // Verify against Argon2i hash (works with migrated passwords)
-          return await verify(data.hash, data.password);
+          return await verify(data.hash, data.password)
         } catch {
-          return false;
+          return false
         }
       },
     },
@@ -53,7 +54,7 @@ export const auth = betterAuth({
   // Advanced settings for cross-origin cookies (needed for POC testing)
   advanced: {
     defaultCookieAttributes: {
-      sameSite: "none",
+      sameSite: 'none',
       secure: true,
     },
   },
@@ -63,23 +64,23 @@ export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
 
   // Trusted origins for CORS (comma-separated in env)
-  trustedOrigins: process.env.TRUSTED_ORIGINS?.split(",") || [
-    "http://localhost:5173",
-  ],
+  trustedOrigins: process.env.TRUSTED_ORIGINS?.split(',') || ['http://localhost:5173'],
 
   // Custom user fields
   user: {
     additionalFields: {
       sflxId: {
-        type: "string",
+        type: 'string',
         required: false,
-        fieldName: "sflxId",
-      }
+        fieldName: 'sflxId',
+      },
     },
   },
 
   // Plugins
   plugins: [
+    openAPI(),
+    username(),
     organization({
       ac,
       roles: {
@@ -92,7 +93,7 @@ export const auth = betterAuth({
       jwt: {
         issuer: process.env.BETTER_AUTH_URL,
         audience: process.env.BETTER_AUTH_URL,
-        expiresIn: "15m", // 15 minutes
+        expiresIn: '15m', // 15 minutes
         definePayload: async ({ user }) => ({
           sub: user.id,
           email: user.email,
@@ -102,6 +103,6 @@ export const auth = betterAuth({
       },
     }),
   ],
-});
+})
 
-export type Auth = typeof auth;
+export type Auth = typeof auth

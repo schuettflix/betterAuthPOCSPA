@@ -1,16 +1,30 @@
 {
   "name": "better-auth-poc",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --parallel dev",
-    "dev:server": "pnpm --filter server dev",
-    "dev:client": "pnpm --filter client dev",
     "build": "pnpm --parallel build",
     "db:generate": "pnpm --filter server db:generate",
     "db:migrate": "pnpm --filter server db:migrate",
-    "db:studio": "pnpm --filter server db:studio"
+    "db:studio": "pnpm --filter server db:studio",
+    "dev": "pnpm --parallel dev",
+    "dev:client": "pnpm --filter client dev",
+    "dev:server": "pnpm --filter server dev",
+    "format": "prettier --write .",
+    "lint": "prettier --check . && eslint . && pnpm run typecheck",
+    "typecheck": "tsc --noEmit --project server/tsconfig.json && tsc --noEmit --project client/tsconfig.json"
+  },
+  "devDependencies": {
+    "@eslint/compat": "^1.4.0",
+    "@eslint/js": "^9.31.0",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.0",
+    "eslint": "^9.29.0",
+    "globals": "^16.2.0",
+    "prettier": "^3.5.2",
+    "prettier-plugin-packagejson": "^2.5.18",
+    "typescript": "~5.7.0",
+    "typescript-eslint": "^8.32.1"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
@@ -18,8 +32,5 @@
       "@prisma/engines",
       "prisma"
     ]
-  },
-  "devDependencies": {
-    "typescript": "~5.7.0"
   }
 }

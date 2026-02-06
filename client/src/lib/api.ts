@@ -1,30 +1,27 @@
-import { authClient } from "./auth-client";
+import { authClient } from './auth-client'
 
-const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
+const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000'
 
 /**
  * Creates an authenticated fetch request with JWT token.
  * Similar to the Clerk implementation - gets a fresh token for each request.
  */
-async function fetchWithAuth(
-  endpoint: string,
-  options: RequestInit = {}
-): Promise<Response> {
+async function fetchWithAuth(endpoint: string, options: RequestInit = {}): Promise<Response> {
   // Get a fresh JWT token from Better Auth
-  const { data, error } = await authClient.token();
+  const { data, error } = await authClient.token()
 
   if (error || !data?.token) {
-    throw new Error("Failed to get authentication token");
+    throw new Error('Failed to get authentication token')
   }
 
-  const headers = new Headers(options.headers);
-  headers.set("Authorization", `Bearer ${data.token}`);
-  headers.set("Content-Type", "application/json");
-  headers.set("SFLX-Auth-Method", "betterauth");
+  const headers = new Headers(options.headers)
+  headers.set('Authorization', `Bearer ${data.token}`)
+  headers.set('Content-Type', 'application/json')
+  headers.set('SFLX-Auth-Method', 'betterauth')
   return fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
     headers,
-  });
+  })
 }
 
 /**
@@ -35,13 +32,13 @@ export const api = {
    * Generic GET request
    */
   async get<T>(endpoint: string): Promise<T> {
-    const response = await fetchWithAuth(endpoint, { method: "GET" });
+    const response = await fetchWithAuth(endpoint, { method: 'GET' })
 
     if (!response.ok) {
-      throw new Error(`API error: ${response.status} ${response.statusText}`);
+      throw new Error(`API error: ${response.status} ${response.statusText}`)
     }
 
-    return response.json();
+    return response.json()
   },
 
   /**
@@ -49,15 +46,15 @@ export const api = {
    */
   async post<T>(endpoint: string, data?: unknown): Promise<T> {
     const response = await fetchWithAuth(endpoint, {
-      method: "POST",
+      method: 'POST',
       body: data ? JSON.stringify(data) : undefined,
-    });
+    })
 
     if (!response.ok) {
-      throw new Error(`API error: ${response.status} ${response.statusText}`);
+      throw new Error(`API error: ${response.status} ${response.statusText}`)
     }
 
-    return response.json();
+    return response.json()
   },
 
   /**
@@ -65,6 +62,6 @@ export const api = {
    * This would hit your Symfony/backend service
    */
   async fetchBackendData(): Promise<{ message: string; user?: unknown }> {
-    return this.get("/me");
+    return this.get('/me')
   },
-};
+}

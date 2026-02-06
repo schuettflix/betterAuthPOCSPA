@@ -9,18 +9,19 @@
  * TODO: Replace the hardcoded users array with data fetched from your legacy database.
  */
 
-import { PrismaClient } from "@prisma/client";
-import { randomUUID } from "crypto";
+import { randomUUID } from 'crypto'
 
-const prisma = new PrismaClient();
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
 
 interface LegacyUser {
-  email: string;
-  name: string;
-  passwordHash: string; // Argon2i hash from Symfony
-  emailVerified?: boolean;
-  createdAt?: string;
-  sflxId: string; // Legacy system user ID
+  email: string
+  name: string
+  passwordHash: string // Argon2i hash from Symfony
+  emailVerified?: boolean
+  createdAt?: string
+  sflxId: string // Legacy system user ID
 }
 
 /**
@@ -31,42 +32,41 @@ interface LegacyUser {
  */
 const users: LegacyUser[] = [
   {
-    email: "platform-admin@schuettflix.de",
-    name: "Platform Admin",
-    passwordHash:
-      "$argon2i$v=19$m=65536,t=4,p=1$dmZvL05WZHJudHhILmZJdg$3FtAQq5X6EZoaw1Y/OMJqpLfYd9v5kRH8O+i8eCiMnQ",
+    email: 'platform-admin@schuettflix.de',
+    name: 'Platform Admin',
+    passwordHash: '$argon2i$v=19$m=65536,t=4,p=1$dmZvL05WZHJudHhILmZJdg$3FtAQq5X6EZoaw1Y/OMJqpLfYd9v5kRH8O+i8eCiMnQ',
     emailVerified: true,
-    createdAt: "2024-01-15T10:30:00Z",
-    sflxId: "1", // Legacy system ID
-  }
-];
+    createdAt: '2024-01-15T10:30:00Z',
+    sflxId: '1', // Legacy system ID
+  },
+]
 
 async function migrateUsers() {
-  console.log("=".repeat(50));
-  console.log("Better Auth - User Migration Script");
-  console.log("=".repeat(50));
-  console.log(`Found ${users.length} users to migrate\n`);
+  console.log('='.repeat(50))
+  console.log('Better Auth - User Migration Script')
+  console.log('='.repeat(50))
+  console.log(`Found ${users.length} users to migrate\n`)
 
-  let migrated = 0;
-  let skipped = 0;
-  let failed = 0;
+  let migrated = 0
+  let skipped = 0
+  let failed = 0
 
   for (const legacyUser of users) {
     try {
       // Check if user already exists
       const existingUser = await prisma.user.findUnique({
         where: { email: legacyUser.email },
-      });
+      })
 
       if (existingUser) {
-        console.log(`SKIP: ${legacyUser.email} (already exists)`);
-        skipped++;
-        continue;
+        console.log(`SKIP: ${legacyUser.email} (already exists)`)
+        skipped++
+        continue
       }
 
       // Create user and account in a transaction
-      const userId = randomUUID();
-      const accountId = randomUUID();
+      const userId = randomUUID()
+      const accountId = randomUUID()
 
       await prisma.$transaction([
         // Create the user record
@@ -77,9 +77,7 @@ async function migrateUsers() {
             name: legacyUser.name,
             emailVerified: legacyUser.emailVerified ?? true,
             sflxId: legacyUser.sflxId,
-            createdAt: legacyUser.createdAt
-              ? new Date(legacyUser.createdAt)
-              : new Date(),
+            createdAt: legacyUser.createdAt ? new Date(legacyUser.createdAt) : new Date(),
             updatedAt: new Date(),
           },
         }),
@@ -88,32 +86,32 @@ async function migrateUsers() {
           data: {
             id: accountId,
             accountId: userId,
-            providerId: "credential",
+            providerId: 'credential',
             userId: userId,
             password: legacyUser.passwordHash,
             createdAt: new Date(),
             updatedAt: new Date(),
           },
         }),
-      ]);
+      ])
 
-      console.log(`OK: ${legacyUser.email}`);
-      migrated++;
+      console.log(`OK: ${legacyUser.email}`)
+      migrated++
     } catch (error) {
-      console.error(`FAIL: ${legacyUser.email} - ${error}`);
-      failed++;
+      console.error(`FAIL: ${legacyUser.email} - ${error}`)
+      failed++
     }
   }
 
-  console.log("\n" + "=".repeat(50));
-  console.log("Migration Complete");
-  console.log("=".repeat(50));
-  console.log(`Migrated: ${migrated}`);
-  console.log(`Skipped:  ${skipped}`);
-  console.log(`Failed:   ${failed}`);
-  console.log("=".repeat(50));
+  console.log('\n' + '='.repeat(50))
+  console.log('Migration Complete')
+  console.log('='.repeat(50))
+  console.log(`Migrated: ${migrated}`)
+  console.log(`Skipped:  ${skipped}`)
+  console.log(`Failed:   ${failed}`)
+  console.log('='.repeat(50))
 
-  await prisma.$disconnect();
+  await prisma.$disconnect()
 }
 
-migrateUsers();
+migrateUsers()
