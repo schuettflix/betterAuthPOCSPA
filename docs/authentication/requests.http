@@ -1,0 +1,95 @@
+################################################################################
+# Better Auth - Authentication Endpoints
+# Base URL: http://localhost:3000/api/auth
+################################################################################
+
+################################################################################
+# SIGN UP
+################################################################################
+
+### Sign Up - Success (Valid Username)
+# Expected: 200 - User created successfully
+POST http://localhost:3000/api/auth/sign-up/email
+Content-Type: application/json
+Origin: http://localhost:5173
+
+{
+  "username": "john_doe",
+  "password": "secure-password-123",
+  "rememberMe": true
+}
+
+###
+
+### Sign Up - Error (Invalid Username - Contains Space)
+# Expected: 400 - USERNAME_IS_INVALID
+POST http://localhost:3000/api/auth/sign-up/email
+Content-Type: application/json
+Origin: http://localhost:5173
+
+{
+  "username": "john doe",
+  "password": "secure-password-123",
+  "rememberMe": true
+}
+
+###
+
+### Sign Up - Error (Username Already Taken)
+# Expected: 400 - USERNAME_IS_ALREADY_TAKEN_PLEASE_TRY_ANOTHER
+POST http://localhost:3000/api/auth/sign-up/email
+Content-Type: application/json
+Origin: http://localhost:5173
+
+{
+  "username": "john_doe",
+  "password": "another-password-456",
+  "rememberMe": true
+}
+
+###
+
+### Sign Up - Error (Missing Username)
+# Expected: 400 - Username is required
+POST http://localhost:3000/api/auth/sign-up/email
+Content-Type: application/json
+Origin: http://localhost:5173
+
+{
+  "password": "secure-password-123",
+  "rememberMe": true
+}
+
+###
+
+################################################################################
+# SIGN IN
+################################################################################
+
+### Sign In - Success (Valid Credentials)
+# Expected: 200 - Returns token and user object
+POST http://localhost:3000/api/auth/sign-in/username
+Content-Type: application/json
+Origin: http://localhost:5173
+
+{
+  "username": "john_doe",
+  "password": "secure-password-123",
+  "rememberMe": false
+}
+
+###
+
+### Sign In - Error (Invalid Credentials)
+# Expected: 401 - INVALID_CREDENTIALS
+POST http://localhost:3000/api/auth/sign-in/username
+Content-Type: application/json
+Origin: http://localhost:5173
+
+{
+  "username": "john_doe",
+  "password": "wrong-password",
+  "rememberMe": false
+}
+
+###
