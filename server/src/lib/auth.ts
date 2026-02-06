@@ -1,5 +1,6 @@
 import { hash, verify } from '@node-rs/argon2'
 import { betterAuth } from 'better-auth'
+import { APIError, createAuthMiddleware } from 'better-auth/api'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { jwt, openAPI, organization, username } from 'better-auth/plugins'
 
@@ -80,7 +81,18 @@ export const auth = betterAuth({
   // Plugins
   plugins: [
     openAPI(),
-    username(),
+    username({
+      minUsernameLength: 1,
+      maxUsernameLength: 30,
+      usernameValidator: (username) => {
+        // No spaces allowed
+        if (/\s/.test(username)) {
+          return false
+        }
+        // Only alphanumeric, underscores, and dashes
+        return /^[a-zA-Z0-9_-]+$/.test(username)
+      },
+    }),
     organization({
       ac,
       roles: {
@@ -103,6 +115,34 @@ export const auth = betterAuth({
       },
     }),
   ],
+
+  // Hooks
+  hooks: {
+    before: createAuthMiddleware(async (ctx) => {
+      // Auto-generate email from username for sign-up
+      if (ctx.path === '/sign-up/email') {
+        const username = ctx.body?.username
+
+        // Username is required
+        if (!username) {
+          throw new APIError('BAD_REQUEST', {
+            message: 'Username is required',
+          })
+        }
+
+        return {
+          context: {
+            ...ctx,
+            body: {
+              ...ctx.body,
+              // Auto-generate email from username
+              email: `${username}@schuettflix.com`,
+            },
+          },
+        }
+      }
+    }),
+  },
 })
 
 export type Auth = typeof auth
