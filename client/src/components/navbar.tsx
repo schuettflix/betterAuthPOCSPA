@@ -57,6 +57,12 @@ export function Navbar() {
                 >
                   Backend Test
                 </Link>
+                <Link
+                  to="/jobs"
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Jobs
+                </Link>
               </>
             )}
           </div>

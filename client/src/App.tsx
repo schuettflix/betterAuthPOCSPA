@@ -3,6 +3,7 @@ import { SignIn } from "@/routes/sign-in";
 import { Dashboard } from "@/routes/dashboard";
 import { BackendTest } from "@/routes/backend-test";
 import { Home } from "@/routes/home";
+import { JobsDashboard } from "@/routes/jobs-dashboard";
 import { ProtectedRoute } from "@/components/protected-route";
 import { Navbar } from "@/components/navbar";
 
@@ -28,6 +29,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <BackendTest />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/jobs"
+              element={
+                <ProtectedRoute>
+                  <JobsDashboard />
                 </ProtectedRoute>
               }
             />

@@ -6,6 +6,7 @@ import { cors } from "hono/cors";
 import { auth } from "./lib/auth.js";
 import { readFileSync, existsSync } from "fs";
 import { join } from "path";
+import { jobs } from "./routes/jobs.js";
 
 const app = new Hono();
 
@@ -35,6 +36,9 @@ app.get("/health", (c) => {
 app.on(["GET", "POST"], "/api/auth/*", (c) => {
   return auth.handler(c.req.raw);
 });
+
+// Jobs API routes
+app.route("/api/jobs", jobs);
 
 // Serve static files from public directory
 app.use("/*", serveStatic({ root: "./public" }));

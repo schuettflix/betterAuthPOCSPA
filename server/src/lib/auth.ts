@@ -1,8 +1,9 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { jwt } from "better-auth/plugins";
+import { jwt, organization } from "better-auth/plugins";
 import { prisma } from "../db/index.js";
 import { hash, verify } from "@node-rs/argon2";
+import { ac, owner, dispatcher, driver } from "./permissions.js";
 
 /**
  * Argon2i configuration matching Symfony's default settings
@@ -73,12 +74,20 @@ export const auth = betterAuth({
         type: "string",
         required: false,
         fieldName: "sflxId",
-      },
+      }
     },
   },
 
   // Plugins
   plugins: [
+    organization({
+      ac,
+      roles: {
+        owner,
+        dispatcher,
+        driver,
+      },
+    }),
     jwt({
       jwt: {
         issuer: process.env.BETTER_AUTH_URL,
@@ -88,7 +97,7 @@ export const auth = betterAuth({
           sub: user.id,
           email: user.email,
           name: user.name,
-          sflx_id: (user as { sflxId?: string }).sflxId || user.id,
+          sflx_user_id: (user as { sflxId?: string }).sflxId || user.id,
         }),
       },
     }),
